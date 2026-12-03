@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Магазин</title>
+</head>
+<body style="text-align: center">
+  <h1>Магазин</h1>
+  <p><a href="/api/docs/">Документация API</a></p>
+  <div id="products">Загрузка...</div>
+  <script>
+    fetch("/api/products")
+      .then((r) => r.json())
+      .then((data) => {
+        const box = document.getElementById("products");
+        box.textContent = data.results.length ? "" : "Товаров нет";
+        for (const p of data.results) {
+          const row = document.createElement("p");
+          row.textContent = `${p.name}: ${p.price} руб., остаток ${p.stock}`;
+          box.append(row);
+        }
+      });
+  </script>
+</body>
+</html>
